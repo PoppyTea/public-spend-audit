@@ -32,9 +32,23 @@ gov.uk CSV ─▶ data/raw ─▶ src/ (clean) ─▶ data/clean ─▶ sql/ (ch
 | `sql/` | SQL checks and analysis |
 | `reports/` | Findings, one file per run |
 
+## Candidate checks (from a first manual pass, October 2026)
+
+Found by eye in one month of data. These are hypotheses to test in SQL, not conclusions.
+
+| # | Check | Example seen | Why it matters |
+|---|---|---|---|
+| C1 | Same supplier, same amount, different date and transaction number | £99,999.00 to one supplier on 12 Oct and 19 Oct | Possible double payment, or a regular invoice |
+| C2 | Amount just below a round limit (e.g. £99,999) | as above | Possible splitting to stay under an approval limit |
+| C3 | One transaction number, several amounts or expense types | 1900433669 appears twice with different amounts | One payment split across lines, or a reused number |
+| C4 | Many credits to one supplier on one day | 9 electricity credits to one supplier on 13 Oct | Batch reversal: does each credit match an earlier payment? |
+| C5 | Penny credits | -£0.02, -£1.40 | Rounding or VAT corrections; noise to separate from real refunds |
+| C6 | Credits with no matching payment | to be measured | Refunds whose original payment is outside the file or missing |
+| C7 | Postcode formats from several countries | `95002` (US ZIP), `5232 BE` (Dutch) | Foreign suppliers; check the format before using postcodes |
+
 ## Status
 
-Day 1: exploring the first file by hand. No code yet.
+Day 1: first manual pass done (see candidate checks). No code yet.
 
 ## Data licence
 
