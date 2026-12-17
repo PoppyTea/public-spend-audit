@@ -1,0 +1,7 @@
+# CodeRabbit: review only on demand.
+# Ask for a review by commenting `@coderabbitai review` on a pull request.
+# Docs: https://docs.coderabbit.ai/reference/configuration
+reviews:
+  profile: chill        # balanced feedback, fewer nitpicks
+  auto_review:
+    enabled: false      # no automatic reviews
