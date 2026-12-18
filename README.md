@@ -50,6 +50,12 @@ Found by eye in one month of data. These are hypotheses to test in SQL, not conc
 
 Day 1: first manual pass done (see candidate checks). No code yet.
 
+## Code review
+
+Pull requests are reviewed by CodeRabbit **only on request** (`@coderabbitai review`),
+for changes to logic: anything that computes, flags or drops data.
+README edits and typos go in without review.
+
 ## Data licence
 
 HMRC data is published on GOV.UK under the
