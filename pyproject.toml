@@ -1,0 +1,13 @@
+[project]
+name = "public-spend-audit"
+version = "0.1.0"
+description = "Data-quality checks of HMRC spending over £25,000"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
